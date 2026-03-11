@@ -6,7 +6,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "install-browser": "npx playwright install chromium"
+    "install-browser": "node node_modules/playwright-core/cli.js install chromium"
   },
   "dependencies": {
     "playwright-core": "^1.49.0",

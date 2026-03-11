@@ -27,10 +27,13 @@ cd ~/.claude/skills/agent-browser
 npm install
 
 # 3. Install the Chromium browser
-npx playwright install chromium
+npm run install-browser
+
+# 4. Register the MCP server globally
+claude mcp add --scope user agent-browser node ~/.claude/skills/agent-browser/src/index.js
 ```
 
-Claude Code auto-discovers skills placed in `~/.claude/skills/`. After the steps above, restart Claude Code and the `browser_session` tool will be available to your agents.
+After step 4 the server is written to `~/.claude.json` and is available across all your projects. Restart Claude Code and the `browser_session` tool will be available to your agents.
 
 ---
 
@@ -41,14 +44,17 @@ If you want to add this skill to a specific project (rather than globally):
 1. **Clone or copy** this repository into any local directory:
    ```bash
    git clone https://github.com/your-username/agent-browser /path/to/agent-browser
-   cd /path/to/agent-browser && npm install && npx playwright install chromium
+   cd /path/to/agent-browser && npm install && npm run install-browser
+   claude mcp add --scope user agent-browser node /path/to/agent-browser/src/index.js
    ```
 
-2. **Register the skill** in your project's Claude Code settings by adding the skill path. Claude Code will read `skill.md` from the directory and register the MCP server automatically.
+2. **Register the MCP server** with Claude Code so it is available globally:
+   ```bash
+   claude mcp add --scope user agent-browser node /path/to/agent-browser/src/index.js
+   ```
+   This writes the server to `~/.claude.json`. Skills in `~/.claude/skills/` are prompt-only — the `mcpServers` frontmatter in `skill.md` is **not** processed to spawn server processes automatically.
 
-3. **Alternatively**, copy the `skill.md` and `src/` directory into an existing Claude project and adjust the MCP server path in `skill.md` to point to your `src/index.js`.
-
-> **Note:** The MCP server is launched with `node src/index.js` using a path relative to the skill directory. Claude Code sets the working directory correctly when it starts the server from the skill's location.
+3. **Alternatively**, copy the `skill.md` and `src/` directory into an existing Claude project and run the `claude mcp add` command above pointing to your local `src/index.js`.
 
 ---
 
