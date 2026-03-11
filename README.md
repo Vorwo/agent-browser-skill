@@ -20,7 +20,7 @@ Install the skill into your Claude Code setup:
 
 ```bash
 # 1. Clone into Claude's skills directory
-git clone https://github.com/your-username/agent-browser ~/.claude/skills/agent-browser
+git clone https://github.com/Vorwo/agent-browser-skill ~/.claude/skills/agent-browser
 
 # 2. Install dependencies
 cd ~/.claude/skills/agent-browser
