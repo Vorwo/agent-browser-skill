@@ -6,7 +6,7 @@
 
 - [x] 2.1 Create `.gitignore` ignoring `node_modules/`, `.DS_Store`, `.env`, `/.idea`, `/.vscode`
 - [x] 2.2 Run `git init` to initialize the repository
-- [ ] 2.3 Stage all project files (excluding gitignored paths) and create initial commit
+- [x] 2.3 Stage all project files (excluding gitignored paths) and create initial commit
 
 ## 3. README
 
