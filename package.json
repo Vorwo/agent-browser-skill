@@ -1,0 +1,21 @@
+{
+  "name": "agent-browser",
+  "version": "1.0.0",
+  "description": "MCP server exposing a headless browser as a callable tool for Claude agents",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "install-browser": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
